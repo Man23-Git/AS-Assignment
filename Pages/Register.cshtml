@@ -1,0 +1,111 @@
+﻿@page
+@model WebApplication1.Pages.RegisterModel
+@{
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-lg">
+                <div class="card-header bg-primary text-white">
+                    <h3 class="mb-0">Fresh Farm Market - Membership Registration</h3>
+                </div>
+                <div class="card-body">
+                    <form method="post" enctype="multipart/form-data">
+                        <div asp-validation-summary="All" class="text-danger mb-3"></div>
+
+                        <div class="mb-3">
+                            <label class="form-label" asp-for="RModel.FullName">Full Name</label>
+                            <input type="text" asp-for="RModel.FullName" class="form-control" />
+                            <span asp-validation-for="RModel.FullName" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label" asp-for="RModel.Email">Email Address</label>
+                            <input type="email" asp-for="RModel.Email" class="form-control" />
+                            <span asp-validation-for="RModel.Email" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label" asp-for="RModel.Password">Password</label>
+                            <input type="password" asp-for="RModel.Password" class="form-control" id="passwordField" onkeyup="checkPasswordStrength()" />
+                            <div id="passwordFeedback" class="form-text"></div>
+                            <span asp-validation-for="RModel.Password" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label" asp-for="RModel.ConfirmPassword">Confirm Password</label>
+                            <input type="password" asp-for="RModel.ConfirmPassword" class="form-control" />
+                            <span asp-validation-for="RModel.ConfirmPassword" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label" asp-for="RModel.Gender">Gender</label>
+                            <select asp-for="RModel.Gender" class="form-select">
+                                <option value="">Select Gender</option>
+                                <option value="Male">Male</option>
+                                <option value="Female">Female</option>
+                                <option value="Other">Other</option>
+                            </select>
+                            <span asp-validation-for="RModel.Gender" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label" asp-for="RModel.MobileNo">Mobile Number</label>
+                            <input type="text" asp-for="RModel.MobileNo" class="form-control" />
+                            <span asp-validation-for="RModel.MobileNo" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label" asp-for="RModel.DeliveryAddress">Delivery Address</label>
+                            <textarea asp-for="RModel.DeliveryAddress" class="form-control" rows="2"></textarea>
+                            <span asp-validation-for="RModel.DeliveryAddress" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label" asp-for="RModel.CreditCard">Credit Card Number</label>
+                            <input type="text" asp-for="RModel.CreditCard" class="form-control" />
+                            <span asp-validation-for="RModel.CreditCard" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label" asp-for="RModel.Photo">Profile Photo (.JPG only)</label>
+                            <input type="file" asp-for="RModel.Photo" class="form-control" accept=".jpg" />
+                            <span asp-validation-for="RModel.Photo" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label" asp-for="RModel.AboutMe">About Me</label>
+                            <textarea asp-for="RModel.AboutMe" class="form-control" rows="3"></textarea>
+                            <span asp-validation-for="RModel.AboutMe" class="text-danger"></span>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-100">Register</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        function checkPasswordStrength() {
+            var pass = document.getElementById('passwordField').value;
+            var feedback = document.getElementById('passwordFeedback');
+            var strength = 0;
+            if (pass.length >= 12) strength++;
+            if (/[A-Z]/.test(pass)) strength++;
+            if (/[a-z]/.test(pass)) strength++;
+            if (/[0-9]/.test(pass)) strength++;
+            if (/[^A-Za-z0-9]/.test(pass)) strength++;
+
+            var colors = ['red', 'orange', 'yellow', 'blue', 'green'];
+            var labels = ['Very Weak', 'Weak', 'Fair', 'Good', 'Strong'];
+
+            feedback.innerHTML = labels[strength - 1] || '';
+            feedback.style.color = colors[strength - 1] || 'black';
+        }
+    </script>
+}

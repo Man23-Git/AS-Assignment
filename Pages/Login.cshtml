@@ -1,0 +1,54 @@
+﻿@page
+@model WebApplication1.Pages.LoginModel
+@using Microsoft.Extensions.Configuration
+@inject IConfiguration Configuration
+@{
+    var siteKey = Configuration["GoogleReCaptcha:SiteKey"];
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-4">
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <h3 class="mb-0">Login</h3>
+                </div>
+                <div class="card-body">
+                    <form method="post">
+                        <div asp-validation-summary="All" class="text-danger"></div>
+
+                        <input type="hidden" id="g-recaptcha-response" name="g-recaptcha-response" />
+
+                        <div class="mb-3">
+                            <label class="form-label" asp-for="LModel.Email">Email Address</label>
+                            <input type="text" asp-for="LModel.Email" class="form-control" />
+                            <span asp-validation-for="LModel.Email" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label" asp-for="LModel.Password">Password</label>
+                            <input type="password" asp-for="LModel.Password" class="form-control" />
+                            <span asp-validation-for="LModel.Password" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3 form-check">
+                            <input type="checkbox" asp-for="LModel.RememberMe" class="form-check-input" />
+                            <label class="form-check-label" asp-for="LModel.RememberMe">Remember Me</label>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-100">Login</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://www.google.com/recaptcha/api.js?render=@siteKey"></script>
+<script>
+    grecaptcha.ready(function () {
+        grecaptcha.execute('@siteKey', { action: 'login' }).then(function (token) {
+            document.getElementById('g-recaptcha-response').value = token;
+        });
+    });
+</script>
